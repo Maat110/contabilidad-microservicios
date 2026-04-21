@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: accounting-service
+  config:
+    import: optional:configserver:http://localhost:7071
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:mysql://localhost:3309/accounting_db?useSSL=false&serverTimezone=America/Lima&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8083
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:7081/eureka
+
+rabbitmq:
+  exchange:
+    accounting: accounting.exchange
